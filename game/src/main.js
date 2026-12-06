@@ -152,11 +152,9 @@ function frame(now) {
   const sc = SCENES[S.scene];
   drawHotspotMarks(ctx, sc.hotspots, hoverId, now, forceLabels);
   if (S.scene === 'lamp' && S.flags.misoFound) drawMiso(ctx, 966, 594, now);
-  if (S.scene !== 'cottage' || true) {
-    // Wren everywhere; Marta is painted with her cottage.
-    if (S.flags.misoFound && S.scene !== 'lamp' && miso.visible) drawMiso(ctx, miso.x, miso.y, now);
-    drawWren(ctx, wren.x, wren.y, wren.dir, wren.phase, has('lantern') ? 'lantern' : null);
-  }
+  // Wren everywhere; Marta is painted with her cottage.
+  if (S.flags.misoFound && S.scene !== 'lamp' && miso.visible) drawMiso(ctx, miso.x, miso.y, now);
+  drawWren(ctx, wren.x, wren.y, wren.dir, wren.phase, has('lantern') ? 'lantern' : null);
   requestAnimationFrame(frame);
 }
 
