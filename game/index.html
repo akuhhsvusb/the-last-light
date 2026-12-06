@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Light — a point and click adventure</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #07090f; height: 100%; overflow: hidden;
+    font-family: Georgia, 'Times New Roman', serif; }
+  #wrap { position: relative; width: 1280px; height: 800px; margin: 0 auto; top: 50%;
+    transform: translateY(-50%); }
+  canvas { display: block; width: 1280px; height: 800px; cursor: default; }
+  #tip { position: absolute; pointer-events: none; background: rgba(10, 12, 22, 0.88);
+    color: #f3d9a4; border: 1px solid #8a6d3b; padding: 3px 9px; font-size: 15px;
+    border-radius: 3px; display: none; z-index: 5; white-space: nowrap; }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; height: 118px;
+    background: linear-gradient(180deg, rgba(8,10,18,0.72), rgba(8,10,18,0.96) 30%);
+    border-top: 1px solid #3a3f55; display: flex; z-index: 4; }
+  #dlg { flex: 1; padding: 14px 20px; color: #e8e2d2; cursor: pointer; }
+  #who { color: #f3b95c; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 4px; min-height: 17px; }
+  #line { font-size: 20px; line-height: 1.35; font-style: italic; }
+  #inv { display: flex; gap: 8px; align-items: center; padding: 0 16px; }
+  .slot { width: 64px; height: 64px; border: 1px solid #4a4f68; background: rgba(20,24,40,0.85);
+    border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .slot.sel { border-color: #f3b95c; box-shadow: 0 0 0 1px #f3b95c, 0 0 14px rgba(243,185,92,0.35); }
+  .slot canvas { width: 52px; height: 52px; }
+  #title { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%, rgba(20,26,48,0.25), rgba(4,6,12,0.88) 75%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 8; cursor: pointer; }
+  #title h1 { color: #f5e7c6; font-size: 64px; letter-spacing: 0.22em; margin: 0; font-weight: normal;
+    text-shadow: 0 0 34px rgba(243,185,92,0.45); }
+  #title p { color: #b9c2d8; font-size: 19px; font-style: italic; margin: 14px 0 30px; }
+  #title .go { color: #0d0f16; background: #f3b95c; padding: 10px 26px; font-size: 17px;
+    letter-spacing: 0.12em; border-radius: 3px; font-family: Georgia, serif; }
+  #end { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center;
+    justify-content: center; z-index: 8; background: rgba(4,6,12,0.45); }
+  #end h2 { color: #f5e7c6; font-size: 44px; letter-spacing: 0.18em; margin: 0; font-weight: normal; }
+  #end p { color: #dfe5f2; font-size: 19px; font-style: italic; }
+  #end button { color: #0d0f16; background: #f3b95c; border: 0; padding: 10px 26px; font-size: 17px;
+    letter-spacing: 0.12em; border-radius: 3px; cursor: pointer; font-family: Georgia, serif; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv" width="1280" height="800"></canvas>
+  <div id="tip"></div>
+  <div id="bar">
+    <div id="dlg"><div id="who"></div><div id="line"></div></div>
+    <div id="inv"></div>
+  </div>
+  <div id="title">
+    <h1>THE LAST LIGHT</h1>
+    <p>The lamp is dark, the storm is coming, and the cat is missing.</p>
+    <div class="go">CLICK TO BEGIN</div>
+  </div>
+  <div id="end">
+    <h2>THE SHIP PASSES SAFE</h2>
+    <p id="endstats"></p>
+    <button id="again">PLAY AGAIN</button>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
